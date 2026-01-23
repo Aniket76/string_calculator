@@ -40,4 +40,8 @@ void main() {
     expect(calculator.add('//[*][&]\n1*2&3'), equals(6));
   });
 
+  test('supports multiple multi-character delimiters', () {
+    expect(calculator.add('//[**][&&]\n1**2&&3'), equals(6));
+  });
+
 }
