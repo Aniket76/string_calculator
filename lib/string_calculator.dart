@@ -31,6 +31,14 @@ class StringCalculator {
 
     final delimiterSection = input.substring(2, input.indexOf('\n'));
 
+    if (delimiterSection.startsWith('[')) {
+      final regex = RegExp(r'\[([^\]]+)\]');
+      return regex
+          .allMatches(delimiterSection)
+          .map((m) => m.group(1)!)
+          .toList();
+    }
+
     return [delimiterSection];
   }
 
