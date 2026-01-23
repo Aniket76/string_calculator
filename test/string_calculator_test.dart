@@ -2,8 +2,18 @@ import 'package:string_calculator/string_calculator.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('returns 0 for empty string', () {
-    var calc = StringCalculator();
-    expect(calc.add(''), 0);
+  late StringCalculator calculator;
+
+  setUp(() {
+    calculator = StringCalculator();
   });
+
+  test('returns 0 for empty string', () {
+    expect(calculator.add(''), 0);
+  });
+
+  test('returns the number for single number', () {
+    expect(calculator.add('1'), 1);
+  });
+
 }
