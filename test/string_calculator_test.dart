@@ -32,4 +32,8 @@ void main() {
     expect(calculator.add('//;\n1;2'), equals(3));
   });
 
+  test('supports multi-character delimiter', () {
+    expect(calculator.add('//[**]\n1**2**3'), equals(6));
+  });
+
 }
