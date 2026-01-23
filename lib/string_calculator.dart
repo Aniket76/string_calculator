@@ -10,7 +10,8 @@ class StringCalculator {
 
   /// Parses the input and returns a list of number strings
   List<String> _parseInput(String input) {
-    return input.split(',').where((s) => s.isNotEmpty).toList();
+    final normalized = input.replaceAll('\n', ',');
+    return normalized.split(',').where((s) => s.isNotEmpty).toList();
   }
 
   /// Converts string values to integers
