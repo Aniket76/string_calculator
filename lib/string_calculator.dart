@@ -55,9 +55,11 @@ class StringCalculator {
     return parts.map(int.parse).toList();
   }
 
-  /// Numbers Sum
+  /// Sums numbers less than or equal to 1000
   int _sumValidNumbers(List<int> numbers) {
-    return numbers.fold(0, (sum, n) => sum + n);
+    return numbers
+        .where((n) => n <= 1000)
+        .fold(0, (sum, n) => sum + n);
   }
 
   /// Throws exception if negative numbers are present
