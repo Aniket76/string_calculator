@@ -5,6 +5,8 @@ class StringCalculator {
     final parsedInput = _parseInput(numbers);
     final values = _convertToNumbers(parsedInput);
 
+    _throwIfNegatives(values);
+
     return _sumValidNumbers(values);
   }
 
@@ -56,5 +58,15 @@ class StringCalculator {
   /// Numbers Sum
   int _sumValidNumbers(List<int> numbers) {
     return numbers.fold(0, (sum, n) => sum + n);
+  }
+
+  /// Throws exception if negative numbers are present
+  void _throwIfNegatives(List<int> numbers) {
+    final negatives = numbers.where((n) => n < 0).toList();
+    if (negatives.isNotEmpty) {
+      throw Exception(
+        'negative numbers not allowed ${negatives.join(',')}',
+      );
+    }
   }
 }
