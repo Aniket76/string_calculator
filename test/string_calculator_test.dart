@@ -36,4 +36,8 @@ void main() {
     expect(calculator.add('//[**]\n1**2**3'), equals(6));
   });
 
+  test('supports multiple delimiters', () {
+    expect(calculator.add('//[*][&]\n1*2&3'), equals(6));
+  });
+
 }
