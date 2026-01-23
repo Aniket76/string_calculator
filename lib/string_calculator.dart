@@ -22,7 +22,9 @@ class StringCalculator {
 
     normalized = normalized.replaceAll('\n', ',');
 
-    return normalized.split(',').where((s) => s.isNotEmpty).toList();
+    return normalized.split(',')
+        .where((s) => s.isNotEmpty)
+        .toList();
   }
 
   /// Extracts delimiters from the input
