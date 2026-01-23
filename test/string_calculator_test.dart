@@ -63,4 +63,13 @@ void main() {
     expect(calc.add('2,1001'), 2);
   });
 
+  test('throws exception for invalid input', () {
+    expect(() => calculator.add('1,a,3'), throwsA(isA<FormatException>()));
+  });
+
+  test('ignores empty parts between delimiters', () {
+    expect(calculator.add('1,,2'), equals(3));
+    expect(calculator.add(',1,2,'), equals(3));
+  });
+
 }
