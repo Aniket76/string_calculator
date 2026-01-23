@@ -20,4 +20,8 @@ void main() {
     expect(calculator.add('1,5'), equals(6));
   });
 
+  test('handles any amount of numbers', () {
+    expect(calculator.add('1,2,3,4'), equals(10));
+  });
+
 }
