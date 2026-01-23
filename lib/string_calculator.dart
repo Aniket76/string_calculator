@@ -10,8 +10,34 @@ class StringCalculator {
 
   /// Parses the input and returns a list of number strings
   List<String> _parseInput(String input) {
-    final normalized = input.replaceAll('\n', ',');
+    final delimiters = _extractDelimiters(input);
+    final numbersPart = _removeDelimiterDefinition(input);
+
+    var normalized = numbersPart;
+    for (final delimiter in delimiters) {
+      normalized = normalized.replaceAll(delimiter, ',');
+    }
+
+    normalized = normalized.replaceAll('\n', ',');
+
     return normalized.split(',').where((s) => s.isNotEmpty).toList();
+  }
+
+  /// Extracts delimiters from the input
+  List<String> _extractDelimiters(String input) {
+    if (!input.startsWith('//')) {
+      return [','];
+    }
+
+    final delimiterSection = input.substring(2, input.indexOf('\n'));
+
+    return [delimiterSection];
+  }
+
+  /// Removes the delimiter definition line, if present
+  String _removeDelimiterDefinition(String input) {
+    if (!input.startsWith('//')) return input;
+    return input.substring(input.indexOf('\n') + 1);
   }
 
   /// Converts string values to integers
