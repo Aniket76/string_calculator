@@ -59,8 +59,7 @@ void main() {
   });
 
   test('ignores numbers greater than 1000', () {
-    var calc = StringCalculator();
-    expect(calc.add('2,1001'), 2);
+    expect(calculator.add('2,1001'), 2);
   });
 
   test('throws exception for invalid input', () {
